@@ -26,11 +26,12 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: yarn
           cache-dependency-path: backend/yarn.lock
 
-      - run: yarn install --frozen-lockfile
+      # No lifecycle scripts: nothing here needs them (prisma client is generated explicitly).
+      - run: yarn install --frozen-lockfile --ignore-scripts
 
       - run: yarn prisma:generate
 
@@ -54,11 +55,12 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: yarn
           cache-dependency-path: admin/yarn.lock
 
-      - run: yarn install --frozen-lockfile
+      # No lifecycle scripts: nothing here needs them.
+      - run: yarn install --frozen-lockfile --ignore-scripts
 
       # next.config validates required env vars, which next lint loads; the example values are enough.
       - run: cp .env-example .env
@@ -67,4 +69,4 @@ jobs:
 
       - run: yarn lint
 
-      - run: npx jest
+      - run: yarn jest
