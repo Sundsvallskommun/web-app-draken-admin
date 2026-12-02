@@ -1,5 +1,5 @@
 import { Status as supportmanagementStatus } from '@/data-contracts/supportmanagement/data-contracts';
-import { IsBoolean, IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsInt, IsOptional, IsString } from 'class-validator';
 
 export class StatusRequestDto implements supportmanagementStatus {
   @IsString()
@@ -12,6 +12,9 @@ export class StatusRequestDto implements supportmanagementStatus {
   @IsString()
   @IsOptional()
   externalDisplayName?: string;
+  @IsInt()
+  @IsOptional()
+  sortOrder?: number;
   @IsBoolean()
   @IsOptional()
   deprecated?: boolean;
@@ -24,6 +27,9 @@ export class StatusUpdateDto {
   @IsString()
   @IsOptional()
   externalDisplayName?: string;
+  @IsInt()
+  @IsOptional()
+  sortOrder?: number;
   @IsBoolean()
   @IsOptional()
   deprecated?: boolean;

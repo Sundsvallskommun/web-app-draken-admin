@@ -1,7 +1,7 @@
 import { Status as supportmanagementStatus } from '@/data-contracts/supportmanagement/data-contracts';
 import ApiResponse from '@/interfaces/api-service.interface';
 import { Type } from 'class-transformer';
-import { IsBoolean, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { IsBoolean, IsNumber, IsOptional, IsString, ValidateNested } from 'class-validator';
 
 export class Status implements supportmanagementStatus {
   @IsString()
@@ -14,6 +14,9 @@ export class Status implements supportmanagementStatus {
   @IsString()
   @IsOptional()
   externalDisplayName?: string;
+  @IsNumber()
+  @IsOptional()
+  sortOrder?: number;
   @IsBoolean()
   @IsOptional()
   deprecated?: boolean;

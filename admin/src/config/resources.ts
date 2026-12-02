@@ -125,6 +125,7 @@ const statuses: Resource<Status, StatusRequestDto, StatusUpdateDto> = {
     name: '',
     displayName: '',
     externalDisplayName: '',
+    sortOrder: undefined,
     namespace: '',
   },
   requiredFields: ['name', 'namespace'],

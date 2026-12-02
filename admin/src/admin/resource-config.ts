@@ -210,6 +210,7 @@ export const resourceConfigs: ResourceConfig[] = [
         help: 'Visas för medborgaren.',
         inTable: true,
       },
+      { key: 'sortOrder', label: 'Sorteringsordning', type: 'number', inTable: true },
       nsField(),
       deprecatedField(),
       { key: 'updatedAt', label: 'Uppdaterad', type: 'text', inTable: true },
