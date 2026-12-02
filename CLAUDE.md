@@ -41,7 +41,7 @@ yarn generate:contracts  # regenerate src/data-contracts/backend from the backen
 
 Env files (not committed): `backend/.env.development.local` + `.env.test.local` (copy from `.env.example.local`), `admin/.env` (copy from `.env-example`).
 
-`.github/workflows/cypress.yml` still points at a `frontend/` directory that no longer exists — CI e2e is effectively dead; don't assume it validates changes.
+There is no e2e workflow in CI (the stale Cypress workflow targeting a non-existent `frontend/` was removed) — only CodeQL and SonarCloud run on PRs; don't assume CI validates behaviour.
 
 ## Architecture
 
