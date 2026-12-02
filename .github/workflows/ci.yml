@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (type-check, lint, test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+          cache-dependency-path: backend/yarn.lock
+
+      - run: yarn install --frozen-lockfile
+
+      - run: yarn prisma:generate
+
+      - run: yarn type-check
+
+      - run: yarn lint
+
+      # Config is loaded from .env.test.local under jest; the example values are enough.
+      - run: cp .env.example.local .env.test.local
+
+      - run: yarn test
+
+  admin:
+    name: Admin (type-check, lint, test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+          cache-dependency-path: admin/yarn.lock
+
+      - run: yarn install --frozen-lockfile
+
+      # next.config validates required env vars, which next lint loads; the example values are enough.
+      - run: cp .env-example .env
+
+      - run: yarn type-check
+
+      - run: yarn lint
+
+      - run: npx jest

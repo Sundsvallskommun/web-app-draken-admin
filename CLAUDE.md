@@ -41,7 +41,7 @@ yarn generate:contracts  # regenerate src/data-contracts/backend from the backen
 
 Env files (not committed): `backend/.env.development.local` + `.env.test.local` (copy from `.env.example.local`), `admin/.env` (copy from `.env-example`).
 
-There is no e2e workflow in CI (the stale Cypress workflow targeting a non-existent `frontend/` was removed) — only CodeQL and SonarCloud run on PRs; don't assume CI validates behaviour.
+CI (`.github/workflows/ci.yml`) runs type-check, lint and jest for both projects on every PR (using the example env files: `backend/.env.example.local` → `.env.test.local`, `admin/.env-example` → `.env`). There is no e2e job and no `next build`, so CI does not validate behaviour in a browser. CodeQL default setup scans this workflow (it is the repo's only Actions code) — keep at least one workflow, or the required `CodeQL` check fails.
 
 ## Architecture
 
