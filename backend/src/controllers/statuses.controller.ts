@@ -23,6 +23,7 @@ export class StatusesController {
       name: status.name,
       displayName: status.displayName,
       externalDisplayName: status.externalDisplayName,
+      sortOrder: status.sortOrder ?? undefined,
       deprecated: status.deprecated ?? false,
       namespace,
       createdAt: status.created,
@@ -47,6 +48,7 @@ export class StatusesController {
         name: body.name,
         displayName: body.displayName,
         externalDisplayName: body.externalDisplayName,
+        sortOrder: body.sortOrder,
         deprecated: body.deprecated,
       };
 
@@ -164,6 +166,9 @@ export class StatusesController {
       }
       if (body.externalDisplayName !== undefined) {
         patchData.externalDisplayName = body.externalDisplayName;
+      }
+      if (body.sortOrder !== undefined) {
+        patchData.sortOrder = body.sortOrder;
       }
       if (body.deprecated !== undefined) {
         patchData.deprecated = body.deprecated;

@@ -2,10 +2,13 @@ import { apiServiceName, useApiVersion } from '@/config/api-config';
 
 describe('apiServiceName', () => {
   const original = process.env.USE_API_VERSION;
+  const originalAliases = process.env.USE_SERVICE_ALIASES;
 
   afterEach(() => {
     if (original === undefined) delete process.env.USE_API_VERSION;
     else process.env.USE_API_VERSION = original;
+    if (originalAliases === undefined) delete process.env.USE_SERVICE_ALIASES;
+    else process.env.USE_SERVICE_ALIASES = originalAliases;
   });
 
   it('includes the pinned version by default', () => {
@@ -30,7 +33,14 @@ describe('apiServiceName', () => {
 
   it('still resolves aliases without a version', () => {
     process.env.USE_API_VERSION = 'false';
+    process.env.USE_SERVICE_ALIASES = 'true';
     expect(apiServiceName('supportmanagement')).toBe('support-management-alkt-sprint');
+  });
+
+  it('ignores aliases unless USE_SERVICE_ALIASES=true', () => {
+    process.env.USE_API_VERSION = 'false';
+    process.env.USE_SERVICE_ALIASES = 'false';
+    expect(apiServiceName('supportmanagement')).toBe('supportmanagement');
   });
 
   it('passes unknown names through unchanged', () => {

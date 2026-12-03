@@ -10,7 +10,7 @@ export const APIS = [
   },
   {
     name: 'supportmanagement',
-    version: '18.4',
+    version: '19.0',
   },
   {
     name: 'support-management-alkt-sprint',
@@ -23,7 +23,7 @@ export const APIS = [
 ] as const;
 
 /**
- * Whether gateway URLs include the pinned API version (`supportmanagement/15.2`) or only the
+ * Whether gateway URLs include the pinned API version (`supportmanagement/19.0`) or only the
  * API name (`supportmanagement`), which makes the gateway route to the latest version.
  * Controlled by the USE_API_VERSION env var; anything but the literal "false" keeps versions on.
  * Read at call time because dotenv is loaded after this module is imported.

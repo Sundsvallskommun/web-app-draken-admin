@@ -429,12 +429,14 @@ export interface StatusRequestDto {
   namespace: string;
   displayName?: string;
   externalDisplayName?: string;
+  sortOrder?: number;
   deprecated?: boolean;
 }
 
 export interface StatusUpdateDto {
   displayName?: string;
   externalDisplayName?: string;
+  sortOrder?: number;
   deprecated?: boolean;
   namespace?: string;
 }
@@ -444,6 +446,7 @@ export interface Status {
   name: string;
   displayName?: string;
   externalDisplayName?: string;
+  sortOrder?: number;
   deprecated?: boolean;
   namespace?: string;
   createdAt?: string;
