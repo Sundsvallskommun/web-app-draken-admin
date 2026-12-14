@@ -15,6 +15,7 @@ import {
   MessageSquareQuote,
   MessageSquare,
   Paperclip,
+  StickyNote,
   Tags,
   Users,
   Wrench,
@@ -108,7 +109,8 @@ const statusOptions = ['NEW', 'ONGOING', 'SOLVED', 'SUSPENDED'].map((s) => ({ va
 
 /**
  * Shared field set for the Support Management namespace-metadata resources
- * (attachment purposes, measure types, decision/statement outcomes). They all
+ * (attachment purposes, measure types, decision/statement outcomes, note
+ * categories). They all
  * carry name/displayName/sortOrder/deprecated/namespace/updatedAt; resource-
  * specific fields are spliced in at fixed positions so the form/table order
  * stays predictable.
@@ -316,6 +318,18 @@ export const resourceConfigs: ResourceConfig[] = [
           inTable: true,
         },
       ],
+    }),
+  },
+  {
+    name: 'noteCategories',
+    label: 'Anteckningskategorier',
+    description: 'Kategorier som anteckningar på ärenden kan märkas med, per namespace.',
+    icon: StickyNote,
+    canCreate: true,
+    canRemove: true,
+    fields: metadataFields({
+      nameExample: 'INTERNAL',
+      deprecatedHelp: 'Utfasade kategorier kan inte väljas för nya anteckningar men finns kvar på befintliga.',
     }),
   },
   {

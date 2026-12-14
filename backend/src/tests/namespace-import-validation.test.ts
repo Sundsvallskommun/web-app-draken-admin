@@ -21,6 +21,7 @@ const minimalDoc = (): NamespaceImportDto => ({
   measureTypes: [{ name: 'VISIT', measureGroups: ['INSPECTION'] }],
   decisionOutcomes: [{ name: 'APPROVED' }],
   statementOutcomes: [{ name: 'ANSWERED', responded: true }],
+  noteCategories: [{ name: 'INTERNAL' }],
   labels: [
     {
       classification: 'CATEGORY',
@@ -41,6 +42,7 @@ const emptyExisting = (): ExistingState => ({
   measureTypes: new Set(),
   decisionOutcomes: new Set(),
   statementOutcomes: new Set(),
+  noteCategories: new Set(),
   hasLabels: false,
   hasEmailIntegration: false,
   featureFlags: new Set(),

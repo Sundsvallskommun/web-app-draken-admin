@@ -187,6 +187,13 @@ export interface DecisionOutcomeImportDto {
   deprecated?: boolean;
 }
 
+export interface NoteCategoryImportDto {
+  name: string;
+  displayName?: string;
+  sortOrder?: number;
+  deprecated?: boolean;
+}
+
 export interface StatementOutcomeImportDto {
   name: string;
   displayName?: string;
@@ -250,6 +257,7 @@ export interface NamespaceImportDto {
   measureTypes?: MeasureTypeImportDto[];
   decisionOutcomes?: DecisionOutcomeImportDto[];
   statementOutcomes?: StatementOutcomeImportDto[];
+  noteCategories?: NoteCategoryImportDto[];
   labels?: LabelImportDto[];
   emailIntegration?: EmailIntegrationImportDto;
   featureFlags?: FeatureFlagImportDto[];
@@ -272,6 +280,7 @@ export interface ImportPlanEntryResponse {
     | "measureTypes"
     | "decisionOutcomes"
     | "statementOutcomes"
+    | "noteCategories"
     | "labels"
     | "emailIntegration"
     | "featureFlags";
@@ -291,6 +300,7 @@ export interface ImportStepResult {
     | "measureTypes"
     | "decisionOutcomes"
     | "statementOutcomes"
+    | "noteCategories"
     | "labels"
     | "emailIntegration"
     | "featureFlags";
@@ -329,6 +339,7 @@ export interface DeletePlanEntryResponse {
     | "labels"
     | "labelClassifications"
     | "externalIdTypes"
+    | "noteCategories"
     | "statementOutcomes"
     | "decisionOutcomes"
     | "measureTypes"
@@ -351,6 +362,7 @@ export interface DeleteStepResult {
     | "labels"
     | "labelClassifications"
     | "externalIdTypes"
+    | "noteCategories"
     | "statementOutcomes"
     | "decisionOutcomes"
     | "measureTypes"
@@ -637,6 +649,47 @@ export interface StatementOutcomesApiResponse {
 
 export interface StatementOutcomeApiResponse {
   data: StatementOutcome;
+  message: string;
+}
+
+export interface NoteCategoryRequestDto {
+  name: string;
+  displayName?: string;
+  sortOrder?: number;
+  deprecated?: boolean;
+  namespace: string;
+}
+
+export interface NoteCategoryUpdateDto {
+  displayName?: string;
+  sortOrder?: number;
+  deprecated?: boolean;
+  namespace?: string;
+}
+
+export interface NoteCategory {
+  id: string;
+  name: string;
+  displayName?: string;
+  sortOrder?: number;
+  deprecated?: boolean;
+  namespace?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface NoteCategoryDeleteApiResponse {
+  data: boolean;
+  message: string;
+}
+
+export interface NoteCategoriesApiResponse {
+  data: NoteCategory[];
+  message: string;
+}
+
+export interface NoteCategoryApiResponse {
+  data: NoteCategory;
   message: string;
 }
 

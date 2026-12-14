@@ -52,6 +52,7 @@ With the backend started with `SWAGGER_ENABLED=true` it is published as a JSON s
   "measureTypes": [{ "name": "SITE_VISIT", "displayName": "Platsbesök", "measureGroups": ["INSPECTION"] }],
   "decisionOutcomes": [{ "name": "APPROVED", "displayName": "Beviljad" }],
   "statementOutcomes": [{ "name": "ANSWERED", "displayName": "Besvarad", "responded": true }],
+  "noteCategories": [{ "name": "INTERNAL", "displayName": "Intern" }],
   "labels": [
     {
       "classification": "CATEGORY",
@@ -124,7 +125,7 @@ Issues are reported as `{ path, message, severity }` where `path` is a JSON path
 
 Sections are created sequentially in this order:
 
-`namespaceConfig → statuses → roles → categories → contactReasons → attachmentPurposes → measureTypes → decisionOutcomes → statementOutcomes → labels → emailIntegration → featureFlags`
+`namespaceConfig → statuses → roles → categories → contactReasons → attachmentPurposes → measureTypes → decisionOutcomes → statementOutcomes → noteCategories → labels → emailIntegration → featureFlags`
 
 The import stops at the first failing gateway call. Nothing is rolled back: the import never
 deletes anything. To resume, fix the cause and run the same document again with
@@ -148,7 +149,7 @@ explicitly, most dependent first:
 3. `DELETE .../metadata/phases/{phaseId}/transitions/{transitionId}` per transition, then `.../phases/{phaseId}` per phase
 4. `DELETE .../metadata/labels` (whole tree)
 5. `.../metadata/label-classifications/{classification}` and `.../metadata/external-id-types/{id}` per item
-6. each item of `statementoutcomes`, `decisionoutcomes`, `measuretypes`, `attachmentpurposes`, `contactreasons`, `categories`, `roles`, `statuses` via `DELETE .../metadata/<kind>/{id}`
+6. each item of `notecategories`, `statementoutcomes`, `decisionoutcomes`, `measuretypes`, `attachmentpurposes`, `contactreasons`, `categories`, `roles`, `statuses` via `DELETE .../metadata/<kind>/{id}`
 7. `DELETE .../namespace-config`
 8. the admin's own feature flags for the namespace (Prisma `deleteMany`)
 

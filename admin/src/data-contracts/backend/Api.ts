@@ -70,6 +70,11 @@ import {
   UiSchemaRequestDto,
   UpdateFeatureFlagDto,
   UserApiResponse,
+  NoteCategoriesApiResponse,
+  NoteCategoryApiResponse,
+  NoteCategoryDeleteApiResponse,
+  NoteCategoryRequestDto,
+  NoteCategoryUpdateDto,
 } from "./data-contracts";
 import { ContentType, HttpClient, RequestParams } from "./http-client";
 
@@ -1159,6 +1164,107 @@ export class Api<
   ) =>
     this.request<StatementOutcomeDeleteApiResponse, any>({
       path: `/api/statement-outcomes/${municipalityId}/${namespace}/${id}`,
+      method: "DELETE",
+      ...params,
+    });
+  /**
+   * No description
+   *
+   * @tags Note Categories
+   * @name NoteCategoriesControllerCreateNoteCategory
+   * @summary Create new note category
+   * @request POST:/api/note-categories/{municipalityId}
+   */
+  noteCategoriesControllerCreateNoteCategory = (
+    municipalityId: number,
+    data?: NoteCategoryRequestDto,
+    params: RequestParams = {},
+  ) =>
+    this.request<NoteCategoryApiResponse, any>({
+      path: `/api/note-categories/${municipalityId}`,
+      method: "POST",
+      body: data,
+      type: ContentType.Json,
+      ...params,
+    });
+  /**
+   * No description
+   *
+   * @tags Note Categories
+   * @name NoteCategoriesControllerGetNoteCategories
+   * @summary Get all note categories
+   * @request GET:/api/note-categories/{municipalityId}
+   */
+  noteCategoriesControllerGetNoteCategories = (
+    municipalityId: number,
+    query?: {
+      namespace?: string;
+    },
+    params: RequestParams = {},
+  ) =>
+    this.request<NoteCategoriesApiResponse, any>({
+      path: `/api/note-categories/${municipalityId}`,
+      method: "GET",
+      query: query,
+      ...params,
+    });
+  /**
+   * No description
+   *
+   * @tags Note Categories
+   * @name NoteCategoriesControllerGetNoteCategory
+   * @summary Get a note category by UUID
+   * @request GET:/api/note-categories/{municipalityId}/{namespace}/{id}
+   */
+  noteCategoriesControllerGetNoteCategory = (
+    municipalityId: number,
+    namespace: string,
+    id: string,
+    params: RequestParams = {},
+  ) =>
+    this.request<NoteCategoryApiResponse, any>({
+      path: `/api/note-categories/${municipalityId}/${namespace}/${id}`,
+      method: "GET",
+      ...params,
+    });
+  /**
+   * No description
+   *
+   * @tags Note Categories
+   * @name NoteCategoriesControllerUpdateNoteCategory
+   * @summary Update a note category by UUID
+   * @request PATCH:/api/note-categories/{municipalityId}/{namespace}/{id}
+   */
+  noteCategoriesControllerUpdateNoteCategory = (
+    municipalityId: number,
+    namespace: string,
+    id: string,
+    data?: NoteCategoryUpdateDto,
+    params: RequestParams = {},
+  ) =>
+    this.request<NoteCategoryApiResponse, any>({
+      path: `/api/note-categories/${municipalityId}/${namespace}/${id}`,
+      method: "PATCH",
+      body: data,
+      type: ContentType.Json,
+      ...params,
+    });
+  /**
+   * No description
+   *
+   * @tags Note Categories
+   * @name NoteCategoriesControllerDeleteNoteCategory
+   * @summary Delete a note category by UUID
+   * @request DELETE:/api/note-categories/{municipalityId}/{namespace}/{id}
+   */
+  noteCategoriesControllerDeleteNoteCategory = (
+    municipalityId: number,
+    namespace: string,
+    id: string,
+    params: RequestParams = {},
+  ) =>
+    this.request<NoteCategoryDeleteApiResponse, any>({
+      path: `/api/note-categories/${municipalityId}/${namespace}/${id}`,
       method: "DELETE",
       ...params,
     });

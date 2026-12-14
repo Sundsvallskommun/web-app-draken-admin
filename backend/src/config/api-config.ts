@@ -10,7 +10,7 @@ export const APIS = [
   },
   {
     name: 'supportmanagement',
-    version: '19.0',
+    version: '19.1',
   },
   {
     name: 'support-management-alkt-sprint',

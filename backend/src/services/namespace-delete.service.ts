@@ -12,6 +12,7 @@ import {
   LabelClassification,
   Labels,
   MeasureType,
+  NoteCategory,
   NamespaceConfig,
   Phase,
   Role,
@@ -37,6 +38,7 @@ export const DELETE_SECTION_ORDER = [
   'labels',
   'labelClassifications',
   'externalIdTypes',
+  'noteCategories',
   'statementOutcomes',
   'decisionOutcomes',
   'measureTypes',
@@ -78,6 +80,7 @@ export interface ExecuteDeleteResult {
 }
 
 const METADATA_PATH: Partial<Record<DeleteSection, string>> = {
+  noteCategories: 'metadata/notecategories',
   statementOutcomes: 'metadata/statementoutcomes',
   decisionOutcomes: 'metadata/decisionoutcomes',
   measureTypes: 'metadata/measuretypes',
@@ -144,6 +147,7 @@ export class NamespaceDeleteService {
       labels,
       labelClassifications,
       externalIdTypes,
+      noteCategories,
       statementOutcomes,
       decisionOutcomes,
       measureTypes,
@@ -161,6 +165,7 @@ export class NamespaceDeleteService {
       this.getOrNull<Labels>(namespace, 'metadata/labels'),
       this.getList<LabelClassification>(namespace, METADATA_PATH.labelClassifications),
       this.getList<ExternalIdType>(namespace, METADATA_PATH.externalIdTypes),
+      this.getList<NoteCategory>(namespace, METADATA_PATH.noteCategories),
       this.getList<StatementOutcome>(namespace, METADATA_PATH.statementOutcomes),
       this.getList<DecisionOutcome>(namespace, METADATA_PATH.decisionOutcomes),
       this.getList<MeasureType>(namespace, METADATA_PATH.measureTypes),
@@ -191,6 +196,7 @@ export class NamespaceDeleteService {
         .filter(item => item.classification)
         .map(item => ({ path: `${METADATA_PATH.labelClassifications}/${item.classification}`, label: item.classification })),
       externalIdTypes: this.byId(METADATA_PATH.externalIdTypes, externalIdTypes),
+      noteCategories: this.byId(METADATA_PATH.noteCategories, noteCategories),
       statementOutcomes: this.byId(METADATA_PATH.statementOutcomes, statementOutcomes),
       decisionOutcomes: this.byId(METADATA_PATH.decisionOutcomes, decisionOutcomes),
       measureTypes: this.byId(METADATA_PATH.measureTypes, measureTypes),

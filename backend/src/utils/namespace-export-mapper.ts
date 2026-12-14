@@ -6,6 +6,7 @@ import {
   EmailIntegration,
   Label,
   MeasureType,
+  NoteCategory,
   NamespaceConfig,
   Role,
   StatementOutcome,
@@ -22,6 +23,7 @@ import {
   MeasureTypeImportDto,
   NAMESPACE_IMPORT_FORMAT_VERSION,
   NamespaceExportDto,
+  NoteCategoryImportDto,
   RoleImportDto,
   StatementOutcomeImportDto,
   StatusImportDto,
@@ -44,6 +46,7 @@ export interface RawNamespaceData {
   measureTypes: MeasureType[];
   decisionOutcomes: DecisionOutcome[];
   statementOutcomes: StatementOutcome[];
+  noteCategories: NoteCategory[];
   labels: Label[];
   /** null when the gateway has no email integration for the namespace. */
   emailIntegration: EmailIntegration | null;
@@ -104,6 +107,9 @@ export const statementOutcomeToExport = (outcome: StatementOutcome): StatementOu
     responded: outcome.responded,
     deprecated: outcome.deprecated,
   });
+
+export const noteCategoryToExport = (category: NoteCategory): NoteCategoryImportDto =>
+  compact({ name: category.name ?? '', displayName: category.displayName, sortOrder: category.sortOrder, deprecated: category.deprecated });
 
 /** Recursive: drops id, version, resourcePath and classificationDisplayName. */
 export const labelToExport = (label: Label): LabelImportDto =>
@@ -168,6 +174,7 @@ export function toExportDocument(namespace: string, raw: RawNamespaceData, expor
     measureTypes: raw.measureTypes.map(measureTypeToExport),
     decisionOutcomes: raw.decisionOutcomes.map(decisionOutcomeToExport),
     statementOutcomes: raw.statementOutcomes.map(statementOutcomeToExport),
+    noteCategories: raw.noteCategories.map(noteCategoryToExport),
     labels: raw.labels.map(labelToExport),
     featureFlags: raw.featureFlags.map(featureFlagToExport),
   };

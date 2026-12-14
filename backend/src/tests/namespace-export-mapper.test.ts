@@ -31,6 +31,7 @@ const raw = (): RawNamespaceData => ({
   measureTypes: [{ id: 'mt1', name: 'VISIT', measureGroups: ['INSPECTION'], sortOrder: null }],
   decisionOutcomes: [{ id: 'do1', name: 'APPROVED' }],
   statementOutcomes: [{ id: 'so1', name: 'ANSWERED', responded: true }],
+  noteCategories: [{ id: 'nc1', name: 'INTERNAL', displayName: 'Intern', sortOrder: 1, deprecated: false, created: '2000-01-01T00:00:00Z' }],
   labels: [
     {
       id: 'l1',

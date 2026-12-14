@@ -44,6 +44,7 @@ const doc = (): NamespaceImportDto => ({
   measureTypes: [{ name: 'MT', measureGroups: ['G'] }],
   decisionOutcomes: [{ name: 'DO' }],
   statementOutcomes: [{ name: 'SO' }],
+  noteCategories: [{ name: 'NC' }],
   labels: [{ classification: 'CATEGORY', resourceName: 'ROOT' }],
   emailIntegration: {
     enabled: true,
@@ -93,6 +94,7 @@ describe('NamespaceImportService.executeImport', () => {
       `${base}/metadata/measuretypes`,
       `${base}/metadata/decisionoutcomes`,
       `${base}/metadata/statementoutcomes`,
+      `${base}/metadata/notecategories`,
       `${base}/metadata/labels`,
       `${base}/email-integration-config`,
     ]);
@@ -103,12 +105,13 @@ describe('NamespaceImportService.executeImport', () => {
       accessControl: false,
       notifyReporter: false,
     });
+    expect(api.post.mock.calls[11][0].data).toEqual({ name: 'NC', deprecated: false });
     // Labels go as the bare array, like labels.controller.ts.
-    expect(api.post.mock.calls[11][0].data).toEqual([{ classification: 'CATEGORY', resourceName: 'ROOT' }]);
+    expect(api.post.mock.calls[12][0].data).toEqual([{ classification: 'CATEGORY', resourceName: 'ROOT' }]);
     // Email integration is created with POST (the gateway's PUT is update-only), with the
     // string conversions from email-integration.controller.ts.
     expect(api.put).not.toHaveBeenCalled();
-    expect(api.post.mock.calls[12][0]).toMatchObject({
+    expect(api.post.mock.calls[13][0]).toMatchObject({
       url: `${base}/email-integration-config`,
       data: { daysOfInactivityBeforeReject: '3', addSenderAsStakeholder: 'true', statusForNew: 'NEW' },
     });
@@ -165,6 +168,7 @@ describe('NamespaceImportService.executeImport', () => {
       measureTypes: new Set(),
       decisionOutcomes: new Set(),
       statementOutcomes: new Set(),
+      noteCategories: new Set(),
       hasLabels: true,
       hasEmailIntegration: true,
       featureFlags: new Set(['draken::f1']),

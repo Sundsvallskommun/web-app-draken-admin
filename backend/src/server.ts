@@ -13,6 +13,7 @@ import { AttachmentPurposesController } from './controllers/attachment-purposes.
 import { MeasureTypesController } from './controllers/measure-types.controller';
 import { DecisionOutcomesController } from './controllers/decision-outcomes.controller';
 import { StatementOutcomesController } from './controllers/statement-outcomes.controller';
+import { NoteCategoriesController } from './controllers/note-categories.controller';
 import { CategoriesController } from './controllers/categories.controller';
 import { CompareController } from './controllers/compare.controller';
 import { ContactReasonsController } from './controllers/contact-reasons.controller';
@@ -40,6 +41,7 @@ const app = new App([
   MeasureTypesController,
   DecisionOutcomesController,
   StatementOutcomesController,
+  NoteCategoriesController,
   EmailIntegrationController,
   EnvironmentController,
   JsonSchemaController,

@@ -19,6 +19,9 @@ import {
   MeasureType,
   MeasureTypeRequestDto,
   MeasureTypeUpdateDto,
+  NoteCategory,
+  NoteCategoryRequestDto,
+  NoteCategoryUpdateDto,
   Namespace,
   NamespaceRequestDto,
   Role,
@@ -514,6 +517,33 @@ const statementOutcomes: Resource<StatementOutcome, StatementOutcomeRequestDto, 
   requiredFields: ['name', 'namespace'],
 };
 
+const noteCategories: Resource<NoteCategory, NoteCategoryRequestDto, NoteCategoryUpdateDto> = {
+  name: 'noteCategories',
+  getMany: apiService.noteCategoriesControllerGetNoteCategories,
+  getOne: (municipalityId, id) => {
+    const [namespace, categoryId] = (id as string).split('/');
+    return apiService.noteCategoriesControllerGetNoteCategory(municipalityId, namespace, categoryId);
+  },
+  create: apiService.noteCategoriesControllerCreateNoteCategory,
+  update: (municipalityId, id, data) => {
+    const [namespace, categoryId] = (id as string).split('/');
+    return apiService.noteCategoriesControllerUpdateNoteCategory(municipalityId, namespace, categoryId, data);
+  },
+  remove: (_municipalityId, _namespace, compositeId) => {
+    const [ns, categoryId] = (compositeId as string).split('/');
+    return apiService.noteCategoriesControllerDeleteNoteCategory(_municipalityId, ns, categoryId);
+  },
+
+  defaultValues: {
+    name: '',
+    displayName: '',
+    sortOrder: undefined,
+    deprecated: false,
+    namespace: '',
+  },
+  requiredFields: ['name', 'namespace'],
+};
+
 const resources = {
   featureFlags,
   labels,
@@ -525,6 +555,7 @@ const resources = {
   measureTypes,
   decisionOutcomes,
   statementOutcomes,
+  noteCategories,
   emailIntegration,
   namespaces,
   templates,

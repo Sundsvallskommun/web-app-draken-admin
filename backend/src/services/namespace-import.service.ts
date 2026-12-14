@@ -8,6 +8,7 @@ import {
   Label,
   Labels,
   MeasureType,
+  NoteCategory,
   NamespaceConfig,
   Role,
   StatementOutcome,
@@ -36,7 +37,8 @@ type MetadataKind =
   | 'attachmentpurposes'
   | 'measuretypes'
   | 'decisionoutcomes'
-  | 'statementoutcomes';
+  | 'statementoutcomes'
+  | 'notecategories';
 
 const KIND_PATH: Record<Exclude<ImportSection, 'namespaceConfig' | 'labels' | 'emailIntegration' | 'featureFlags'>, MetadataKind> = {
   statuses: 'statuses',
@@ -47,6 +49,7 @@ const KIND_PATH: Record<Exclude<ImportSection, 'namespaceConfig' | 'labels' | 'e
   measureTypes: 'measuretypes',
   decisionOutcomes: 'decisionoutcomes',
   statementOutcomes: 'statementoutcomes',
+  noteCategories: 'notecategories',
 };
 
 export interface ExecuteImportResult {
@@ -114,6 +117,7 @@ export class NamespaceImportService {
       measureTypes,
       decisionOutcomes,
       statementOutcomes,
+      noteCategories,
       labels,
       emailIntegration,
       featureFlags,
@@ -126,6 +130,7 @@ export class NamespaceImportService {
       this.getList<MeasureType>(this.metadataUrl(namespace, 'measuretypes')),
       this.getList<DecisionOutcome>(this.metadataUrl(namespace, 'decisionoutcomes')),
       this.getList<StatementOutcome>(this.metadataUrl(namespace, 'statementoutcomes')),
+      this.getList<NoteCategory>(this.metadataUrl(namespace, 'notecategories')),
       this.getOrNull<Labels>(this.metadataUrl(namespace, 'labels')).then(res => res?.labelStructure ?? []),
       this.getOrNull<EmailIntegration>(this.emailUrl(namespace)),
       prisma.featureFlags.findMany({ where: { municipalityId: this.municipalityId, namespace } }),
@@ -141,6 +146,7 @@ export class NamespaceImportService {
       measureTypes,
       decisionOutcomes,
       statementOutcomes,
+      noteCategories,
       labels,
       emailIntegration,
       featureFlags,
@@ -161,6 +167,7 @@ export class NamespaceImportService {
       measureTypes: names(raw.measureTypes),
       decisionOutcomes: names(raw.decisionOutcomes),
       statementOutcomes: names(raw.statementOutcomes),
+      noteCategories: names(raw.noteCategories),
       hasLabels: raw.labels.length > 0,
       hasEmailIntegration: raw.emailIntegration !== null,
       featureFlags: new Set(raw.featureFlags.map(featureFlagKey)),
@@ -254,6 +261,15 @@ export class NamespaceImportService {
           sortOrder: outcome.sortOrder,
           deprecated: outcome.deprecated ?? false,
         } satisfies DecisionOutcome;
+      }
+      case 'noteCategories': {
+        const category = item as NoteCategory;
+        return {
+          name: category.name,
+          displayName: category.displayName,
+          sortOrder: category.sortOrder,
+          deprecated: category.deprecated ?? false,
+        } satisfies NoteCategory;
       }
     }
   }

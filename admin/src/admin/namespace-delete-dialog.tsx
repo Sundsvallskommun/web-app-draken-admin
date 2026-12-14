@@ -23,6 +23,7 @@ const SECTION_LABELS: Record<DeleteSection, string> = {
   labels: 'Etiketter',
   labelClassifications: 'Etikettklassificeringar',
   externalIdTypes: 'Externa id-typer',
+  noteCategories: 'Anteckningskategorier',
   statementOutcomes: 'Yttrandeutfall',
   decisionOutcomes: 'Beslutsutfall',
   measureTypes: 'Åtgärdstyper',
