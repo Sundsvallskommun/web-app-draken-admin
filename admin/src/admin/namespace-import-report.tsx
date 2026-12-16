@@ -22,6 +22,7 @@ const SECTION_LABELS: Record<Section, string> = {
   measureTypes: 'Åtgärdstyper',
   decisionOutcomes: 'Beslutsutfall',
   statementOutcomes: 'Yttrandeutfall',
+  noteCategories: 'Anteckningskategorier',
   labels: 'Etiketter',
   emailIntegration: 'E-postintegration',
   featureFlags: 'Feature-flaggor',

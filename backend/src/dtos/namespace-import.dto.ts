@@ -174,6 +174,21 @@ export class DecisionOutcomeImportDto {
   deprecated?: boolean;
 }
 
+// Mirrors NoteCategoryRequestDto (dtos/note-category.dto.ts) without namespace.
+export class NoteCategoryImportDto {
+  @IsString()
+  name: string;
+  @IsString()
+  @IsOptional()
+  displayName?: string;
+  @IsInt()
+  @IsOptional()
+  sortOrder?: number;
+  @IsBoolean()
+  @IsOptional()
+  deprecated?: boolean;
+}
+
 // Mirrors StatementOutcomeRequestDto (dtos/statement-outcome.dto.ts) without namespace.
 export class StatementOutcomeImportDto {
   @IsString()
@@ -342,6 +357,11 @@ export class NamespaceImportDto {
   @Type(() => StatementOutcomeImportDto)
   @IsOptional()
   statementOutcomes?: StatementOutcomeImportDto[];
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => NoteCategoryImportDto)
+  @IsOptional()
+  noteCategories?: NoteCategoryImportDto[];
   /** The whole label tree (the gateway's `labelStructure`). */
   @IsArray()
   @ValidateNested({ each: true })

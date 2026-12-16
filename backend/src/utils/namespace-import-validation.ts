@@ -23,6 +23,7 @@ export const SECTION_ORDER = [
   'measureTypes',
   'decisionOutcomes',
   'statementOutcomes',
+  'noteCategories',
   'labels',
   'emailIntegration',
   'featureFlags',
@@ -57,6 +58,7 @@ export interface ExistingState {
   measureTypes: Set<string>;
   decisionOutcomes: Set<string>;
   statementOutcomes: Set<string>;
+  noteCategories: Set<string>;
   hasLabels: boolean;
   hasEmailIntegration: boolean;
   /** `${application}::${name}` */
@@ -121,6 +123,7 @@ const SECTION_KEY_FIELD: Record<KeyedSection, 'name' | 'reason'> = {
   measureTypes: 'name',
   decisionOutcomes: 'name',
   statementOutcomes: 'name',
+  noteCategories: 'name',
 };
 
 const KEYED_SECTIONS = Object.keys(SECTION_KEY_FIELD) as KeyedSection[];
